@@ -42,9 +42,9 @@ resource "aws_db_instance" "cbz_db_instance" {
   max_allocated_storage = 100
   engine               = "mysql"
   engine_version       = "8.0"
-  instance_class       = "db.t3.micro" # Free-tier eligible instance type
-  username             = "admin"
-  password             = "Redhat123"
+  instance_class       = var.instance_type # Free-tier eligible instance type
+  username             = var.username
+  password             = var.password
   parameter_group_name = "default.mysql8.0"
   publicly_accessible  = true
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
@@ -52,6 +52,7 @@ resource "aws_db_instance" "cbz_db_instance" {
   skip_final_snapshot  = true
   tags = {
     Name = "cbz-db-instance"
+    Environment = var.environment
   }
 }
 

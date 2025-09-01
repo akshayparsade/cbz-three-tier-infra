@@ -1,5 +1,13 @@
+terraform  {
+    backend "s3" {
+        bucket = "weskill-edtech-infra-bux123"
+        region = "us-east-1"
+        key = "terraform.tfstate"
+    }
+}
+
 provider "aws" {
-    region = "us-east-2"
+    region = "us-east-1"
 }
 
 module "rds" {
@@ -17,4 +25,5 @@ module "eks" {
 
 module "s3" {
     source = "./modules/s3"
+
 }

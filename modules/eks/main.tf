@@ -1,6 +1,6 @@
 # Create an IAM Role for the EKS Cluster
 resource "aws_iam_role" "eks_cluster_role" {
-  name = "eks-cluster-role-1"
+  name = "eks-cluster-role-${var.environment}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -75,7 +75,7 @@ data "aws_subnets" "default" {
 
 # Create an EKS Cluster
 resource "aws_eks_cluster" "cbz_cluster" {
-  name     = "${var.project}-cluster"
+  name     = "${var.project}-cluster-${var.environment}"
   role_arn = aws_iam_role.eks_cluster_role.arn
 
   vpc_config {
@@ -91,7 +91,7 @@ resource "aws_eks_cluster" "cbz_cluster" {
 # Create a Node Group
 resource "aws_eks_node_group" "cbz_nodegroup" {
   cluster_name    = aws_eks_cluster.cbz_cluster.name
-  node_group_name = "${var.project}-node-group"
+  node_group_name = "${var.project}-node-group-${var.environment}"
   node_role_arn   = aws_iam_role.eks_node_role.arn
   subnet_ids      = data.aws_subnets.default.ids
 
