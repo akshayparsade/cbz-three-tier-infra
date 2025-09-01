@@ -10,6 +10,6 @@
     default = "Redhat123"
   }
   variable "environment" {
-    default = "Dev"
+    default = "dev"
     
   }
